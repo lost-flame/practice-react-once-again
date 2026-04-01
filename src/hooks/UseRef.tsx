@@ -1,7 +1,12 @@
 import React, {useEffect, useRef, type RefObject} from 'react'
 import UseRefChild from './UseRefChild';
 
-const UseRef:React.FC<{style:string}> = ({style}) => {
+export interface IProps{
+    style: string;
+    text?:string;
+}
+
+const UseRef:React.FC<IProps> = ({text,style}) => {
     const ref = useRef<HTMLInputElement>(null)
 
     useEffect(()=>{
@@ -30,7 +35,8 @@ const UseRef:React.FC<{style:string}> = ({style}) => {
 
     console.log('parent')
   return (
-    <div>
+    <div> 
+        {text} <br />
       {/* <input ref={ref} type="text" name="rng" id="rng" placeholder='focus on it to change background color' size={35}/> */}
       <UseRefChild ref={ref} name="hello forward"></UseRefChild>   
     </div>

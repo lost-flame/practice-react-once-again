@@ -7,7 +7,7 @@ import { useState, type ReactNode } from 'react'
 import UseCallback from './hooks/UseCallback'
 import UseLayout from './hooks/UseLayout'
 import UseMemo from './hooks/UseMemo'
-import UseRef from './hooks/UseRef'
+import UseRef, { type IProps } from './hooks/UseRef'
 
 function App() {
 
@@ -15,21 +15,37 @@ function App() {
     <>
       {/* <UseMemo name={"hello again"}></UseMemo> */}
       {/* <UseCallback obj={{name:"hello again with object this time"}}></UseCallback> */}
-      {/* <UseLayout></UseLayout> */}
+      <UseLayout pass={<Normal text='hmmm'/>}></UseLayout>
       {/* <UseRef></UseRef> */}
-      <EnhanceComponent></EnhanceComponent>
+      {/* <EnhanceComponent text='hmm'></EnhanceComponent> */}
     </>
   )
 }
 
-function bgcolor<T>(UseRef:React.ComponentType<T>) {
-  return (props:T)=>{
+function Normal({text}:{text: string}){
+  console.log('normal component')
+  return (
+    <div>
+      {text} <br />
+      normal component
+    </div>
+  )
+}
+
+type InjectedProps = {
+  style:string;
+  setStyle: ()=>void;
+}
+
+function bgcolor<T extends IProps>(UseRef:React.ComponentType<T>) {
+  return (props:Omit<T, keyof InjectedProps>)=>{
     const [style,setStyle] = useState('lightblue')
 
-    return <UseRef {...props} style={style}></UseRef>
+    return <UseRef {...(props as T)} style={style}></UseRef>
   }
 }
 
+// High Order Component --> bgcolor
 const EnhanceComponent = bgcolor(UseRef); 
 
 export default App

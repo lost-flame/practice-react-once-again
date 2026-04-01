@@ -1,6 +1,9 @@
 import React, { useEffect, useLayoutEffect } from 'react'
 
-const UseLayout:React.FC = () => {
+interface IProps{
+  pass: React.ReactNode
+}
+const UseLayout:React.FC<IProps> = ({pass}) => {
 
     useEffect(()=>{
         console.log("useeffect")
@@ -8,13 +11,14 @@ const UseLayout:React.FC = () => {
     
     useLayoutEffect(()=>{
         const val = new Date().getTime()
-        document.body.style.backgroundColor = "blue"
-        console.log("layout")
+        document.body.style.backgroundColor = "khaki"
+        console.log("uselayouteffect")
     },[])
-    
+
+    console.log("uselayout component")
   return (
     <div>
-      
+        {pass}
     </div>
   )
 }
