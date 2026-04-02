@@ -8,6 +8,8 @@ import UseCallback from './hooks/UseCallback'
 import UseLayout from './hooks/UseLayout'
 import UseMemo from './hooks/UseMemo'
 import UseRef, { type IProps } from './hooks/UseRef'
+import UseReducer from './hooks/UseReducer'
+import ContextProvider from './hooks/context/ContextApi'
 
 function App() {
 
@@ -15,9 +17,12 @@ function App() {
     <>
       {/* <UseMemo name={"hello again"}></UseMemo> */}
       {/* <UseCallback obj={{name:"hello again with object this time"}}></UseCallback> */}
-      <UseLayout pass={<Normal text='hmmm'/>}></UseLayout>
+      {/* <UseLayout pass={<Normal text='hmmm'/>}></UseLayout> */}
       {/* <UseRef></UseRef> */}
       {/* <EnhanceComponent text='hmm'></EnhanceComponent> */}
+      <ContextProvider>
+        <UseReducer></UseReducer>
+      </ContextProvider>
     </>
   )
 }
